@@ -2970,9 +2970,9 @@ bool Xv2QuestCompiler::CommitDialogueAudio()
         const std::string acb = file + ".acb";
         const std::string awb = file + ".awb";
 
-        if (i == 0 && noaudio_exceptions.find(compiled_quest.name) == noaudio_exceptions.end())
+        if (i == 0 && noaudio_exceptions.find(compiled_quest.name) != noaudio_exceptions.end())
         {
-            if (!xv2fs->FileExists(file, true, false))
+            if (!xv2fs->FileExists(acb, true, false))
                 return true;
         }
 
@@ -9537,7 +9537,7 @@ bool Xv2QuestCompiler::CompileQxdChar(bool special)
             {
                 if (!defined[i])
                 {
-                    if (qxd_char_params[i] != "i124" && qxd_char_params[i] != "i126") // 1.21 exceptions
+                    if (qxd_char_params[i] != "i124" && qxd_char_params[i] != "i126" && qxd_char_params[i] != "f84") // 1.21 & 1.26 exceptions
                     {
                         DPRINTF("Parameter \"%s\" was not defined in QxdChar object ", qxd_char_params[i].c_str());
                         return LineError(token);
